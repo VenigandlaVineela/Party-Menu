@@ -1,0 +1,129 @@
+/* src/index.css (replace your existing dish styles with this) */
+
+/* page layout */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #fff8f2;
+}
+.menu-container { max-width: 1000px; margin: 0 auto; }
+
+/* tabs / search / filter basics (keep your existing rules if needed) */
+.tabs { display:flex; gap:8px; margin-bottom:12px; }
+.tab { padding:8px 12px; border:1px solid #ccc; background:#fafafa; cursor:pointer; border-radius:4px; }
+.tab.active { border-bottom:3px solid #ff6b6b; font-weight:600; background:#fff0ee; }
+.search-bar input { width:100%; padding:8px; margin-bottom:10px; border-radius:4px; border:1px solid #ddd; }
+.filters { margin-bottom:12px; }
+
+/* Vertical list wrapper (each card stacked) */
+.dish-list-vertical { display: flex; flex-direction: column; gap: 16px; }
+
+/* Horizontal card container */
+.dish-card.horizontal {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.15s ease;
+}
+.dish-card.horizontal:hover { transform: translateY(-4px); }
+
+/* Fixed image column (left) */
+.dish-media { flex: 0 0 260px; }         /* fixed width for image column */
+.dish-image {
+  width: 100%;
+  height: 160px;                          /* fixed height for consistent crop */
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Right content column */
+.dish-content { flex: 1; display:flex; flex-direction:column; }
+
+/* top row: name + veg badge */
+.dish-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.dish-head h4 { margin:0; font-size:1.1rem; }
+.type { padding:4px 8px; border-radius: 16px; font-weight:600; font-size:0.85rem; }
+.type.veg { background:#e6f7ea; color:#1a7f2d; }
+.type.non-veg { background:#ffe9e9; color:#b22222; }
+
+/* description & read more */
+.short-desc { margin: 0 0 8px 0; color:#444; line-height:1.35; }
+.read-more-btn { background:none; border:none; color:#0a66c2; cursor:pointer; padding:0; margin-bottom:8px; }
+
+/* ingredients block */
+.ingredients h5 { margin:8px 0 6px 0; font-size:0.95rem; }
+.ingredients ul { margin:0; padding-left:18px; color:#444; }
+
+/* actions row */
+.actions { display:flex; gap:12px; margin-top:auto; align-items:center; }
+.select-btn { padding:8px 12px; border-radius:6px; border:none; cursor:pointer; font-weight:600; }
+.select-btn.add { background:#2e8f57; color:white; }
+.select-btn.remove { background:#d9534f; color:white; }
+.ingredient-link { padding:8px 10px; background:#ff6b6b; color:white; border-radius:6px; text-decoration:none; }
+
+/* Responsive: on small screens stack vertically and image on top */
+@media (max-width: 680px) {
+  .dish-card.horizontal { flex-direction: column; }
+  .dish-media { width: 100%; flex: none; }
+  .dish-image { height: 220px; } /* taller on mobile */
+}
+
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* responsive */
+  margin-bottom: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.tab.active {
+  border-bottom: 3px solid #ff6b6b;
+  font-weight: 600;
+}
+
+.search-inline {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-inline input {
+  padding: 6px 28px 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.search-inline .search-icon {
+  position: absolute;
+  right: 6px;
+  pointer-events: none;
+  color: gray;
+}
+
+.menu-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
